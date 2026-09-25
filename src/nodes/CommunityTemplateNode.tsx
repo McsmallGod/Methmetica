@@ -363,7 +363,7 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
                     <div>
                       <div className="community-template-version-meta">
                         <strong>v{version.version}</strong>
-                        <span>{version.changeType === 'hotfix' ? '緊急修復' : version.changeType === 'fix' ? '修正' : version.changeType === 'feature' ? '新增' : '編修'}</span>
+                        <span className={`change-tag ${version.changeType || 'edit'}`}>{version.changeType === 'hotfix' ? '緊急修復' : version.changeType === 'fix' ? '修正' : version.changeType === 'feature' ? '新增' : '編修'}</span>
                         <small>{new Date(version.publishedAt).toLocaleDateString()}</small>
                       </div>
                       {versionSummary && (
@@ -491,28 +491,35 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
           align-items: center;
           justify-content: space-between;
           gap: 10px;
-          padding: 8px 9px 8px 10px;
-          border: 1px solid rgba(96, 165, 250, 0.38);
+          padding: 8px 10px;
+          border: 1px solid var(--border-node);
           border-radius: 10px;
-          background: rgba(96, 165, 250, 0.09);
-          backdrop-filter: blur(10px);
-          color: #bfdbfe;
+          background: var(--bg-node);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          color: var(--text-main);
           font-size: 0.74rem;
           line-height: 1.4;
-          box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+          box-shadow: var(--node-shadow);
         }
         .community-template-update-banner.fix {
-          border-color: rgba(245, 158, 11, 0.42);
-          background: rgba(245, 158, 11, 0.1);
-          color: #fcd34d;
+          border-color: var(--color-warning-border);
+          background: var(--color-warning-bg);
+          color: var(--text-main);
+        }
+        .community-template-update-banner.fix strong {
+          color: var(--color-warning);
         }
         .community-template-update-banner.hotfix {
-          border-color: rgba(248, 113, 113, 0.48);
-          background: rgba(248, 113, 113, 0.12);
-          color: #fecaca;
+          border-color: var(--color-danger-border);
+          background: var(--color-danger-bg);
+          color: var(--text-main);
+        }
+        .community-template-update-banner.hotfix strong {
+          color: var(--color-danger);
         }
         .community-template-update-banner strong {
-          color: inherit;
+          color: var(--text-main);
         }
         .community-template-update-copy {
           min-width: 0;
@@ -523,6 +530,7 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
+          color: var(--text-sub);
         }
         .community-template-update-actions {
           display: flex;
@@ -531,18 +539,19 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
           flex: 0 0 auto;
         }
         .community-template-update-actions button {
-          border: 1px solid rgba(255, 255, 255, 0.16);
+          border: 1px solid var(--border-input);
           border-radius: 8px;
-          background: rgba(255, 255, 255, 0.08);
-          color: inherit;
+          background: var(--bg-input);
+          color: var(--text-main);
           padding: 4px 8px;
           font-size: 0.68rem;
           font-weight: 700;
           cursor: pointer;
+          transition: all 0.15s ease;
         }
         .community-template-update-actions button:hover:not(:disabled) {
-          border-color: rgba(255, 255, 255, 0.34);
-          background: rgba(255, 255, 255, 0.16);
+          border-color: var(--accent-hover);
+          background: var(--accent-light);
         }
         .community-template-update-actions button:disabled {
           opacity: 0.45;
@@ -553,16 +562,17 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
           top: 34px;
           right: -8px;
           z-index: 30;
-          width: 250px;
+          width: 260px;
           display: grid;
           gap: 10px;
           padding: 12px;
-          border: 1px solid rgba(148, 163, 184, 0.24);
+          border: 1px solid var(--border-node);
           border-radius: 12px;
-          background: rgba(15, 23, 42, 0.96);
+          background: var(--bg-node);
           color: var(--text-main);
-          box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
-          backdrop-filter: blur(14px);
+          box-shadow: var(--node-shadow);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
         }
         .community-template-version-panel-header {
           display: flex;
@@ -576,11 +586,10 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
         }
         .community-template-version-panel-header strong {
           font-size: 0.82rem;
+          color: var(--text-main);
         }
         .community-template-version-panel-header span,
-        .community-template-version-current,
-        .community-template-version-empty,
-        .community-template-version-error {
+        .community-template-version-empty {
           color: var(--text-sub);
           font-size: 0.7rem;
           line-height: 1.4;
@@ -590,45 +599,71 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
           background: transparent;
           color: var(--text-sub);
           cursor: pointer;
-          font-size: 1rem;
+          font-size: 1.1rem;
           line-height: 1;
-          padding: 0 2px;
+          padding: 0 4px;
+          transition: color 0.15s ease;
+        }
+        .community-template-version-panel-header button:hover {
+          color: var(--text-main);
         }
         .community-template-version-current {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 8px;
-          padding: 7px 8px;
+          padding: 7px 10px;
+          border: 1px solid var(--border-input);
           border-radius: 9px;
-          background: rgba(255, 255, 255, 0.05);
+          background: var(--bg-input);
+          color: var(--text-main);
+          font-size: 0.72rem;
         }
         .community-template-version-current small {
           font-family: 'IBM Plex Mono', 'SFMono-Regular', monospace;
-          opacity: 0.72;
+          color: var(--text-sub);
+          opacity: 0.85;
         }
         .community-template-version-error {
-          color: #fecaca;
+          color: var(--color-danger);
+          font-size: 0.7rem;
+          line-height: 1.4;
+          padding: 6px 8px;
+          border-radius: 6px;
+          background: var(--color-danger-bg);
+          border: 1px solid var(--color-danger-border);
         }
         .community-template-version-list {
           display: grid;
           gap: 7px;
           max-height: 240px;
-          overflow: auto;
+          overflow-y: auto;
+          padding-right: 2px;
+        }
+        .community-template-version-list::-webkit-scrollbar {
+          width: 4px;
+        }
+        .community-template-version-list::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .community-template-version-list::-webkit-scrollbar-thumb {
+          background: var(--scroll-thumb);
+          border-radius: 4px;
         }
         .community-template-version-row {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 8px;
-          padding: 8px;
-          border: 1px solid rgba(255, 255, 255, 0.08);
+          padding: 8px 10px;
+          border: 1px solid var(--border-input);
           border-radius: 10px;
-          background: rgba(255, 255, 255, 0.035);
+          background: var(--bg-input);
+          transition: border-color 0.15s ease, background 0.15s ease;
         }
         .community-template-version-row.active {
-          border-color: rgba(34, 197, 94, 0.36);
-          background: rgba(34, 197, 94, 0.08);
+          border-color: var(--accent-bright);
+          background: var(--accent-light);
         }
         .community-template-version-row div {
           min-width: 0;
@@ -642,11 +677,27 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
         }
         .community-template-version-meta strong {
           font-size: 0.78rem;
+          color: var(--text-main);
         }
-        .community-template-version-meta span,
         .community-template-version-meta small {
           color: var(--text-sub);
           font-size: 0.64rem;
+        }
+        .community-template-version-meta span.change-tag {
+          font-size: 0.64rem;
+          color: var(--text-sub);
+        }
+        .community-template-version-meta span.change-tag.hotfix {
+          color: var(--color-danger);
+          font-weight: 600;
+        }
+        .community-template-version-meta span.change-tag.fix {
+          color: var(--color-warning);
+          font-weight: 600;
+        }
+        .community-template-version-meta span.change-tag.feature {
+          color: var(--accent-bright);
+          font-weight: 600;
         }
         .community-template-version-row p {
           margin: 0;
@@ -660,22 +711,26 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
         }
         .community-template-version-row button {
           flex: 0 0 auto;
-          border: 1px solid rgba(255, 255, 255, 0.14);
+          border: 1px solid var(--border-input);
           border-radius: 8px;
-          background: rgba(255, 255, 255, 0.08);
+          background: var(--bg-node);
           color: var(--text-main);
-          padding: 5px 8px;
+          padding: 5px 9px;
           font-size: 0.66rem;
-          font-weight: 700;
+          font-weight: 600;
           cursor: pointer;
+          transition: all 0.15s ease;
         }
         .community-template-version-row button:hover:not(:disabled) {
-          border-color: rgba(96, 165, 250, 0.5);
-          background: rgba(96, 165, 250, 0.16);
+          border-color: var(--accent-hover);
+          background: var(--accent-light);
+          color: var(--text-main);
         }
         .community-template-version-row button:disabled {
-          opacity: 0.52;
+          opacity: 0.55;
           cursor: not-allowed;
+          border-color: var(--border-node);
+          background: transparent;
         }
         .community-template-action-btn {
           border-radius: 9px;
@@ -693,14 +748,14 @@ export const CommunityTemplateNode = React.memo(function CommunityTemplateNode({
           opacity: 0.82;
         }
         .community-template-version-btn.has-update {
-          border-color: rgba(245, 158, 11, 0.45);
-          background: rgba(245, 158, 11, 0.12);
-          color: #fcd34d;
+          border-color: var(--color-warning-border);
+          background: var(--color-warning-bg);
+          color: var(--color-warning);
         }
         .community-template-version-btn.has-update.ignored {
-          border-color: rgba(148, 163, 184, 0.35);
-          background: rgba(148, 163, 184, 0.1);
-          color: #cbd5e1;
+          border-color: var(--border-input);
+          background: var(--bg-input);
+          color: var(--text-sub);
         }
         .community-template-text-block {
           margin: 0;

@@ -30,6 +30,17 @@
 
 ## 🧪 待測試 (Pending Test)
 
+- [ ] **社群節點近期版本面板系統色調適配 (Community Node Recent Versions Panel Theming & Contrast Normalization)**：
+  - **根本原因排除**：修復 [`CommunityTemplateNode.tsx`](file:///Users/mac/Documents/methmatica/src/nodes/CommunityTemplateNode.tsx) 原先寫死暗藍黑底色 (`rgba(15, 23, 42, 0.96)`)、冷灰邊框 (`rgba(148, 163, 184, 0.24)`) 與硬編碼半透明白色的缺陷。在淺色模式下造成嚴重黑底突兀，且內部的當前節點、列表按鈕與錯誤提示存在淺粉/淡黃白底隱形的問題。
+  - **全面收斂至系統主題變數**：
+    - 面板本體 (`.community-template-version-panel`)：背景切換為 `var(--bg-node)`（深色為墨綠暗底，淺色為米白純淨底配合 `blur(16px)` 毛玻璃），邊框切換為 `var(--border-node)`，陰影切換為 `var(--node-shadow)`。
+    - 當前節點標籤 (`.community-template-version-current`)：切換為 `var(--bg-input)` 與 `var(--border-input)`，文字為 `var(--text-main)`，雜湊為 `var(--text-sub)`。
+    - 版本列表與項 (`.community-template-version-row`)：背景切換為 `var(--bg-input)`、邊框為 `var(--border-input)`；作用中版本對齊 `var(--accent-light)` 與 `var(--accent-bright)`；滾動條對齊 `var(--scroll-thumb)`。
+    - 語意標籤與操作按鈕：各變更類型徽章（緊急修復、修正、新增）分別對齊 `var(--color-danger)`、`var(--color-warning)`、`var(--accent-bright)`；版本按鈕收斂為系統按鈕並具備 hover 狀態過渡。
+    - 錯誤提示 (`.community-template-version-error`)：由寫死粉紅 `#fecaca` 改用 `var(--color-danger)`、`var(--color-danger-bg)` 與 `var(--color-danger-border)`。
+    - 同步收斂節點版本按鈕與更新 Banner 至語意色彩。
+  - 0 errors 通過 `npm run build` 與 `npm run lint`。
+
 - [ ] **黑客松 README 系統架構重構與環境設定規範化 (Hackathon Architecture Documentation & Setup Normalization)**：
   - **系統架構分層重構**：在 [`README.md`](file:///Users/mac/Documents/methmatica/README.md) 中徹底移除過時的非真實草稿資訊，以真實 4 層反應式架構重寫（AI 編排層、視覺化畫布層、符號運算與求值引擎、知識沉澱與雲端同步層），並繪製清晰的層級圖與運作流程。
   - **技術棧與依賴校準**：準確列出 React 19, TypeScript 5.9, Vite 8, @xyflow/react v12, ComputeEngine, MathLive, KaTeX, Nerdamer, Tiptap, Supabase, Google Gemini API 等實際使用套件。
